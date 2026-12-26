@@ -19,11 +19,11 @@ Important:
     leave the Bronze layer partially loaded.
 
 Technical review notes:
-- FIRSTROW = 2: Starts importing from the second row. This commonly bypasses CSV headers, but SQL Server does not explicitly interpret the skipped row as a header. 
-- TABLOCK: Requests table-level locking during the bulk import. It can improve loading performance under suitable conditions, but the benefit is workload-dependent. 
-- File paths: The CSV paths are machine-specific. Other users cloning the repository must update them, and SQL Server must have access to the files.
-- CSV formatting: If the files contain quoted fields with embedded commas, consider FORMAT = 'CSV', supported from SQL Server 2017 onward. The existing approach assumes commas act as field delimiters. 
-- Error handling: The CATCH block reports errors but does not rethrow them. This may matter when integrating the procedure with automated ETL pipelines.
+    - FIRSTROW = 2: Starts importing from the second row. This commonly bypasses CSV headers, but SQL Server does not explicitly interpret the skipped row as a header. 
+    - TABLOCK: Requests table-level locking during the bulk import. It can improve loading performance under suitable conditions, but the benefit is workload-dependent. 
+    - File paths: The CSV paths are machine-specific. Other users cloning the repository must update them, and SQL Server must have access to the files.
+    - CSV formatting: If the files contain quoted fields with embedded commas, consider FORMAT = 'CSV', supported from SQL Server 2017 onward. The existing approach assumes commas act as field delimiters. 
+    - Error handling: The CATCH block reports errors but does not rethrow them. This may matter when integrating the procedure with automated ETL pipelines.
 ===============================================================================
 */
 
