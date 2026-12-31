@@ -239,6 +239,18 @@ ORDER BY sls_sales, sls_quantity, sls_price
 
 
 -- Consolidated Code
+INSERT TABLE silver.crm_sales_info(
+	sls_ord_num NVARCHAR(50),
+	sls_prd_key NVARCHAR(50),
+	sls_cust_dt INT, 
+	sls_order_dt INT, 
+	sls_ship_dt INT, 
+	sls_due_dt INT, 
+	sls_sales INT, 
+	sls_quantity INT, 
+	sls_price INT,
+	dwh_create_date DATETIME2 DEFAULT GETDATE()
+);
 SELECT 
 sls_ord_num,
 sls_prd_key,
